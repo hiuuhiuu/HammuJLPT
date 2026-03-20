@@ -1,0 +1,90 @@
+{
+  "name": "backend",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "nest build",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "seed": "ts-node -r tsconfig-paths/register src/database/seed-n5.ts",
+    "seed:store": "ts-node -r tsconfig-paths/register src/database/seed-store.ts",
+    "seed:n4": "ts-node -r tsconfig-paths/register src/database/seed-n4.ts",
+    "seed:n3": "ts-node -r tsconfig-paths/register src/database/seed-n3.ts",
+    "seed:n2n1": "ts-node -r tsconfig-paths/register src/database/seed-n2n1.ts",
+    "seed:testuser": "ts-node -r tsconfig-paths/register src/database/seed-testuser.ts",
+    "migrate:hamster-type": "ts-node -r tsconfig-paths/register src/database/migrate-hamster-type.ts",
+    "migrate:hamster-name": "ts-node -r tsconfig-paths/register src/database/migrate-hamster-name.ts",
+    "migrate:audio-url": "ts-node -r tsconfig-paths/register src/database/migrate-audio-url.ts",
+    "generate:audio": "ts-node -r tsconfig-paths/register src/database/generate-audio.ts",
+    "generate:jlpt-vocab": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts",
+    "generate:jlpt-vocab:n5": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts --level=n5",
+    "generate:jlpt-vocab:n4": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts --level=n4",
+    "generate:jlpt-vocab:n3": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts --level=n3",
+    "generate:jlpt-vocab:n2": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts --level=n2",
+    "generate:jlpt-vocab:n1": "ts-node -r tsconfig-paths/register src/database/generate-jlpt-vocab.ts --level=n1",
+    "generate:examples": "ts-node -r tsconfig-paths/register src/database/generate-examples.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/config": "^4.0.3",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/platform-express": "^11.0.1",
+    "@supabase/supabase-js": "^2.99.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@eslint/js": "^9.18.0",
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.1",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.7",
+    "@types/supertest": "^6.0.2",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.2",
+    "globals": "^16.0.0",
+    "jest": "^30.0.0",
+    "prettier": "^3.4.2",
+    "source-map-support": "^0.5.21",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
+  }
+}
